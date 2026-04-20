@@ -49,7 +49,7 @@ def index():
         quote = request.form["quote"]
         author = request.form["author"]
         requests.post(
-            "http://api:5001/api/quotes", json={"quote": quote, "author": author}
+            "http://backend-service:5001/api/quotes", json={"quote": quote, "author": author}
         )
         # requests.post(
         #     "http://bonni-test-env.eba-h7hph2uq.us-west-2.elasticbeanstalk.com/api/quotes",
@@ -57,7 +57,7 @@ def index():
         # )
         return redirect(url_for("index"))
     else:
-        quotes = requests.get("http://api:5001/api/quotes").json()
+        quotes = requests.get("http://backend-service:5001/api/quotes").json()
         return render_template("index.html", quotes=quotes)
         # quotes = requests.get(
         #     "http://bonni-test-env.eba-h7hph2uq.us-west-2.elasticbeanstalk.com/api/quotes"
