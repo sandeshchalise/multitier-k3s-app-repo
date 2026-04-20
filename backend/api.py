@@ -5,7 +5,7 @@ import os
 api = Flask(__name__)
 
 # MySQL configurations
-api.config["MYSQL_HOST"] = os.getenv("MYSQL_HOST", "db")
+api.config["MYSQL_HOST"] = os.getenv("MYSQL_HOST", "mysql-service")
 api.config["MYSQL_USER"] = os.getenv("MYSQL_USER", "user")
 api.config["MYSQL_PASSWORD"] = os.getenv("MYSQL_PASSWORD", "password")
 api.config["MYSQL_DB"] = os.getenv("MYSQL_DB", "quotesdb")
